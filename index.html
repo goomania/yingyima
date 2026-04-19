@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yingyi Ma — Advisory</title>
+<meta name="description" content="Yingyi Ma, Ph.D. — sociologist and advisor to Asian professionals navigating American careers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Inter+Tight:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fbfaf7;
+  --ink: #1a1a1a;
+  --muted: #767268;
+  --rule: #e4e0d6;
+  --accent: #8a2e1f;
+  --f-display: 'Fraunces', Georgia, serif;
+  --f-body: 'Inter Tight', system-ui, sans-serif;
+  --f-display-zh: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  --f-body-zh: 'Noto Sans SC', 'PingFang SC', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: var(--f-body);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bg);
+  font-weight: 400;
+}
+
+body.zh {
+  font-family: var(--f-body-zh);
+  line-height: 1.85;
+}
+
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+.wrap {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 1.75rem;
+}
+
+/* NAV */
+.nav {
+  padding: 2.5rem 0 0;
+}
+.nav-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 1.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.nav-name {
+  font-family: var(--f-display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+}
+body.zh .nav-name {
+  font-family: var(--f-display-zh);
+  font-weight: 500;
+}
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+.nav-links {
+  display: flex;
+  gap: 1.75rem;
+}
+.nav-links a {
+  font-size: 0.88rem;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--ink);
+}
+
+/* LANGUAGE TOGGLE */
+.lang-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--rule);
+}
+.lang-toggle a {
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s;
+  padding: 0.1rem 0.15rem;
+}
+.lang-toggle a.active {
+  color: var(--accent);
+  font-weight: 500;
+}
+.lang-toggle a:hover {
+  color: var(--ink);
+}
+.lang-sep {
+  color: var(--rule);
+  font-size: 0.75rem;
+}
+
+/* LANG VISIBILITY — inline elements (spans) */
+.lang-en { display: inline; }
+.lang-zh { display: none; }
+body.zh .lang-en { display: none; }
+body.zh .lang-zh { display: inline; }
+
+/* LANG VISIBILITY — block elements */
+p.lang-en, h1.lang-en, h2.lang-en, h3.lang-en, li.lang-en, div.lang-en { display: block; }
+p.lang-zh, h1.lang-zh, h2.lang-zh, h3.lang-zh, li.lang-zh, div.lang-zh { display: none; }
+body.zh p.lang-en, body.zh h1.lang-en, body.zh h2.lang-en, body.zh h3.lang-en, body.zh li.lang-en, body.zh div.lang-en { display: none; }
+body.zh p.lang-zh, body.zh h1.lang-zh, body.zh h2.lang-zh, body.zh h3.lang-zh, body.zh li.lang-zh, body.zh div.lang-zh { display: block; }
+
+/* PAGE SWITCHER */
+.page { display: none; }
+.page.active { display: block; animation: fadein 0.35s ease; }
+@keyframes fadein {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+section {
+  padding: 4rem 0 1rem;
+}
+section + section {
+  padding-top: 1rem;
+}
+
+/* HOME */
+.intro {
+  padding-top: 5rem;
+}
+.intro h1 {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 5vw, 2.6rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+}
+body.zh .intro h1 {
+  font-family: var(--f-display-zh);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0;
+  font-size: clamp(1.75rem, 4.5vw, 2.2rem);
+}
+.intro h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+body.zh .intro h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+.intro p {
+  font-size: 1.05rem;
+  color: #3a3a3a;
+  margin-bottom: 1.2rem;
+}
+body.zh .intro p {
+  font-size: 1rem;
+}
+.intro .credentials {
+  font-size: 0.92rem;
+  color: var(--muted);
+  font-style: italic;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+body.zh .intro .credentials {
+  font-style: normal;
+  font-size: 0.88rem;
+}
+
+/* GENERIC PAGE HEADING */
+.page-heading {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 1.8rem;
+  letter-spacing: -0.015em;
+  margin-bottom: 1.5rem;
+  padding-top: 1rem;
+}
+body.zh .page-heading {
+  font-family: var(--f-display-zh);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  font-size: 1.6rem;
+}
+.page-heading em { font-style: italic; color: var(--accent); }
+body.zh .page-heading em { font-style: normal; color: var(--accent); }
+
+.lead {
+  font-size: 1.05rem;
+  color: #3a3a3a;
+  margin-bottom: 1.2rem;
+}
+body.zh .lead { font-size: 1rem; }
+
+p { margin-bottom: 1.1rem; color: #3a3a3a; }
+p em { font-style: italic; color: var(--ink); }
+body.zh p em { font-style: normal; color: var(--ink); font-weight: 500; }
+
+/* ABOUT */
+.about-list {
+  border-top: 1px solid var(--rule);
+  margin-top: 2rem;
+}
+.about-list li {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.95rem;
+  color: #3a3a3a;
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 1rem;
+}
+body.zh .about-list li {
+  grid-template-columns: 80px 1fr;
+}
+.about-list li strong {
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding-top: 0.15rem;
+}
+body.zh .about-list li strong {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 0.85rem;
+}
+
+/* WORK / OFFERING */
+.offer {
+  border-top: 1px solid var(--rule);
+  margin-top: 1.5rem;
+}
+.offer-item {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.offer-item h3 {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+}
+body.zh .offer-item h3 {
+  font-family: var(--f-display-zh);
+  letter-spacing: 0.02em;
+}
+.offer-item p {
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+.note {
+  margin-top: 2rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+  font-style: italic;
+}
+body.zh .note { font-style: normal; }
+
+/* CONTACT */
+.contact-block {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.contact-block:first-of-type { border-top: 1px solid var(--rule); }
+.contact-block strong {
+  display: block;
+  font-weight: 500;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+body.zh .contact-block strong {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 0.85rem;
+}
+.contact-block a,
+.contact-block span {
+  font-size: 1rem;
+  color: var(--ink);
+}
+.contact-block a {
+  border-bottom: 1px solid var(--rule);
+  transition: border-color 0.2s;
+}
+.contact-block a:hover { border-color: var(--accent); color: var(--accent); }
+
+/* FOOTER */
+footer {
+  margin-top: 4rem;
+  padding: 2rem 0 3rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* RESPONSIVE */
+@media (max-width: 560px) {
+  .nav-inner { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .nav-right { width: 100%; justify-content: space-between; gap: 1rem; }
+  .nav-links { gap: 1rem; }
+  .nav-links a { font-size: 0.82rem; }
+  .nav-name { font-size: 0.95rem; }
+  .lang-toggle { padding-left: 0; border-left: none; }
+  .about-list li {
+    grid-template-columns: 1fr !important;
+    gap: 0.25rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="nav-name" data-page="home">
+      <span class="lang-en">Yingyi Ma</span><span class="lang-zh">马颖毅</span>
+    </a>
+    <div class="nav-right">
+      <nav class="nav-links">
+        <a data-page="home" class="active"><span class="lang-en">Home</span><span class="lang-zh">首页</span></a>
+        <a data-page="about"><span class="lang-en">About</span><span class="lang-zh">关于</span></a>
+        <a data-page="work"><span class="lang-en">Work</span><span class="lang-zh">合作</span></a>
+        <a data-page="contact"><span class="lang-en">Contact</span><span class="lang-zh">联系</span></a>
+      </nav>
+      <div class="lang-toggle">
+        <a data-lang="en" class="active">EN</a>
+        <span class="lang-sep">·</span>
+        <a data-lang="zh">中文</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="wrap">
+    <section class="intro">
+      <h1 class="lang-en">
+        I study how people move<br>
+        between worlds —<br>
+        <em>and how they rise in them.</em>
+      </h1>
+      <h1 class="lang-zh">
+        我研究人如何在不同的世界之间<br>
+        穿行 —<br>
+        <em>以及他们如何在其中拾级而上。</em>
+      </h1>
+
+      <p class="lang-en">
+        I'm a sociologist of education and migration. For nearly two decades I've researched how Asian students and professionals navigate American institutions — how they succeed, where they struggle, and what the unwritten rules really are.
+      </p>
+      <p class="lang-zh">
+        我是一名研究教育与移民的社会学家。近二十年来,我一直在研究亚裔学生和职场人士如何在美国的机构中立足 —— 他们如何取得成就,在哪里受阻,以及那些真正左右人生轨迹的、从未被写下的规则究竟是什么。
+      </p>
+
+      <p class="lang-en">
+        I advise a small number of Asian professionals on how to apply that research to their own careers: the move from senior individual contributor into leadership, the conversations that decide promotions, the cultural translation that published research alone cannot give you.
+      </p>
+      <p class="lang-zh">
+        我为少数亚裔职场人士提供咨询,帮助他们把这些研究应用到自己的职业之中:从资深业务骨干迈向管理层的那一步,决定晋升的那些关键对话,以及仅凭学术著作无法传达的文化转译。
+      </p>
+
+      <p class="credentials lang-en">
+        Yingyi Ma, Ph.D.&nbsp; · &nbsp;Professor of Sociology, Syracuse University&nbsp; · &nbsp;Nonresident Senior Fellow, Brookings Institution
+      </p>
+      <p class="credentials lang-zh">
+        马颖毅 博士&nbsp; · &nbsp;雪城大学 社会学教授&nbsp; · &nbsp;布鲁金斯学会 非常驻高级研究员
+      </p>
+    </section>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="page-about">
+  <div class="wrap">
+    <section>
+      <h2 class="page-heading lang-en">About</h2>
+      <h2 class="page-heading lang-zh">关于</h2>
+
+      <p class="lead lang-en">
+        I am a Professor of Sociology at the Maxwell School of Citizenship and Public Affairs at Syracuse University, where I also direct the Asian/Asian American Studies program and the graduate program in sociology.
+      </p>
+      <p class="lead lang-zh">
+        我是雪城大学麦克斯韦公民与公共事务学院的社会学教授,同时担任亚洲/亚裔美国人研究项目主任,以及社会学系研究生项目主任。
+      </p>
+
+      <p class="lang-en">
+        My research focuses on education and migration between the U.S. and China. I wrote <em>Ambitious and Anxious: How Chinese Undergraduates Succeed and Struggle in American Higher Education</em> (Columbia University Press), and co-edited two volumes on international students and employability.
+      </p>
+      <p class="lang-zh">
+        我的研究聚焦于中美之间的教育与移民。我的专著<em>《雄心与焦虑:中国本科生在美国高等教育中的成就与挣扎》</em>由哥伦比亚大学出版社出版,此外还合编过两本关于国际学生与就业能力的著作。
+      </p>
+
+      <p class="lang-en">
+        The advisory work grew out of two decades of being asked the same questions — by former students now in industry, by colleagues' children, by professionals who had read my work. The answers are not in any book I've written. This is where I try to put them down.
+      </p>
+      <p class="lang-zh">
+        这份咨询工作,源自二十年来反复听到的同一些问题 —— 来自已经进入职场的学生,来自同事的子女,来自读过我的作品的职场人。这些问题的答案,并不在我写过的任何一本书里。这里,是我试着把它们写下来的地方。
+      </p>
+
+      <ul class="about-list">
+        <li>
+          <strong class="lang-en">Position</strong>
+          <strong class="lang-zh">现任</strong>
+          <span class="lang-en">Professor of Sociology, Maxwell School, Syracuse University</span>
+          <span class="lang-zh">雪城大学麦克斯韦学院 社会学教授</span>
+        </li>
+        <li>
+          <strong class="lang-en">Also</strong>
+          <strong class="lang-zh">兼任</strong>
+          <span class="lang-en">Director, Asian/Asian American Studies · Director of Graduate Studies, Sociology</span>
+          <span class="lang-zh">亚洲/亚裔美国人研究项目主任 · 社会学系研究生项目主任</span>
+        </li>
+        <li>
+          <strong class="lang-en">Affiliated</strong>
+          <strong class="lang-zh">关联机构</strong>
+          <span class="lang-en">Nonresident Senior Fellow, Foreign Policy program, Brookings Institution</span>
+          <span class="lang-zh">布鲁金斯学会 外交政策项目 非常驻高级研究员</span>
+        </li>
+        <li>
+          <strong class="lang-en">Ph.D.</strong>
+          <strong class="lang-zh">博士</strong>
+          <span class="lang-en">Sociology, Johns Hopkins University, 2007</span>
+          <span class="lang-zh">约翰斯·霍普金斯大学 社会学博士,2007年</span>
+        </li>
+        <li>
+          <strong class="lang-en">Fellowships</strong>
+          <strong class="lang-zh">学术荣誉</strong>
+          <span class="lang-en">American Council on Education Fellow (2023–24) · NCUSCR Public Intellectual Fellow (2019–20) · Provost Faculty Fellow, Syracuse (2020–22)</span>
+          <span class="lang-zh">美国教育委员会 Fellow(2023–24)· 美中关系全国委员会 Public Intellectual Fellow(2019–20)· 雪城大学 教务长教师Fellow(2020–22)</span>
+        </li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+<!-- WORK -->
+<div class="page" id="page-work">
+  <div class="wrap">
+    <section>
+      <h2 class="page-heading lang-en">How I work</h2>
+      <h2 class="page-heading lang-zh">合作方式</h2>
+
+      <p class="lead lang-en">
+        Engagements are private, one-on-one, and modest in scope. I take on a small number of advisees at a time because real conversations take real attention.
+      </p>
+      <p class="lead lang-zh">
+        所有合作都是私下进行、一对一、规模有限。我每次只接手少量咨询对象,因为真正的对话需要真正的专注。
+      </p>
+
+      <div class="offer">
+        <div class="offer-item">
+          <h3 class="lang-en">A conversation</h3>
+          <h3 class="lang-zh">一次对话</h3>
+          <p class="lang-en">A single 60-minute session to think through a specific career question — a promotion under consideration, a difficult workplace dynamic, a decision about staying or leaving. Often this is enough.</p>
+          <p class="lang-zh">一次60分钟的单次会谈,就一个具体的职业问题一起想清楚 —— 可能是正在考虑的晋升、难处的职场关系,或是去留的抉择。很多时候,一次就够了。</p>
+        </div>
+        <div class="offer-item">
+          <h3 class="lang-en">A short engagement</h3>
+          <h3 class="lang-zh">一段短期辅导</h3>
+          <p class="lang-en">Three to six sessions over a few months, for people working through something more involved: preparing for a major interview, navigating a leadership transition, or building the narrative around a mid-career move.</p>
+          <p class="lang-zh">在数月之内进行三到六次会谈,适合正在处理更复杂问题的人:准备一场重要面试、应对角色转变进入管理层,或为职业中期的一次转向梳理清晰的叙述。</p>
+        </div>
+        <div class="offer-item">
+          <h3 class="lang-en">Speaking &amp; workshops</h3>
+          <h3 class="lang-zh">演讲与工作坊</h3>
+          <p class="lang-en">For organizations, employee resource groups, and universities: talks and facilitated discussions on the research behind the bamboo ceiling, Asian students in U.S. higher education, and the cultural specifics of cross-Pacific careers.</p>
+          <p class="lang-zh">面向企业、员工资源小组(ERG)与高校:围绕"竹子天花板"背后的研究、亚裔学生在美国高等教育中的处境、以及跨太平洋职业的文化细节,提供演讲与引导式讨论。</p>
+        </div>
+      </div>
+
+      <p class="note lang-en">
+        Fees are discussed privately. Pro bono work is available in limited cases — please ask.
+      </p>
+      <p class="note lang-zh">
+        费用在私下沟通。少数情况下可提供公益咨询 —— 欢迎询问。
+      </p>
+    </section>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="page-contact">
+  <div class="wrap">
+    <section>
+      <h2 class="page-heading lang-en">Contact</h2>
+      <h2 class="page-heading lang-zh">联系</h2>
+
+      <p class="lead lang-en">
+        The best way to reach me is email. A few sentences about what's on your mind is plenty for a first message.
+      </p>
+      <p class="lead lang-zh">
+        最方便的联系方式是邮件。初次来信,简短几句说明你想谈什么,就足够了。
+      </p>
+
+      <div class="contact-block">
+        <strong class="lang-en">Email</strong>
+        <strong class="lang-zh">邮箱</strong>
+        <a href="mailto:yma03@syr.edu">yma03@syr.edu</a>
+      </div>
+      <div class="contact-block">
+        <strong class="lang-en">University profile</strong>
+        <strong class="lang-zh">大学主页</strong>
+        <a href="https://www.maxwell.syr.edu/directory/yingyi-ma" target="_blank" rel="noopener">maxwell.syr.edu/directory/yingyi-ma</a>
+      </div>
+      <div class="contact-block">
+        <strong class="lang-en">Brookings</strong>
+        <strong class="lang-zh">布鲁金斯学会</strong>
+        <a href="https://www.brookings.edu/people/yingyi-ma/" target="_blank" rel="noopener">brookings.edu/people/yingyi-ma</a>
+      </div>
+      <div class="contact-block">
+        <strong class="lang-en">Based in</strong>
+        <strong class="lang-zh">所在地</strong>
+        <span class="lang-en">Syracuse, New York</span>
+        <span class="lang-zh">美国 纽约州 雪城</span>
+      </div>
+    </section>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span class="lang-en">© Yingyi Ma</span>
+    <span class="lang-zh">© 马颖毅</span>
+  </div>
+</footer>
+
+<script>
+(function() {
+  // Page navigation
+  const pageLinks = document.querySelectorAll('[data-page]');
+  const pages = document.querySelectorAll('.page');
+
+  pageLinks.forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = this.getAttribute('data-page');
+
+      pages.forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + target).classList.add('active');
+
+      document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+      const navLink = document.querySelector('.nav-links a[data-page="' + target + '"]');
+      if (navLink) navLink.classList.add('active');
+
+      window.scrollTo(0, 0);
+    });
+  });
+
+  // Language toggle
+  const langLinks = document.querySelectorAll('[data-lang]');
+  langLinks.forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const lang = this.getAttribute('data-lang');
+
+      if (lang === 'zh') {
+        document.body.classList.add('zh');
+        document.documentElement.setAttribute('lang', 'zh-CN');
+      } else {
+        document.body.classList.remove('zh');
+        document.documentElement.setAttribute('lang', 'en');
+      }
+
+      langLinks.forEach(l => l.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
